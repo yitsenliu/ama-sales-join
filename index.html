@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加入 AMA Fans｜業務應徵互動測驗</title>
+<meta name="description" content="AMA Fans 國際精工 國內業務應徵：認識公司、了解職位，完成約 15 分鐘的互動測驗。">
+<style>
+:root{--bg:#fbf8f5;--card:#fff;--ink:#26232b;--muted:#625d68;--line:#e8e2dc;--brand:#c24100;--brand-d:#9c3400;--soft:#fdeee5;--ok:#1d6b40;--ok-soft:#e2f3e8;--no:#a3292d;--no-soft:#fbe6e6;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,#2c2930 0%,#3d3540 100%);color:#fff}
+header .wrap{padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;letter-spacing:.5px}.brand span{color:#ff9d6b}
+.hero{background:linear-gradient(160deg,#2c2930 0%,#5a3a2c 100%);color:#fff;padding:34px 0 40px}
+.hero h1{font-size:30px;line-height:1.3;margin:6px 0 10px}
+.hero p{color:#eadfd8;margin:0 0 8px}
+.tag{display:inline-block;background:rgba(255,157,107,.18);color:#ffc4a5;border:1px solid rgba(255,157,107,.4);padding:2px 12px;border-radius:999px;font-size:14px}
+main{padding:22px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+h2{font-size:22px;margin:26px 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:12px}
+@media(min-width:640px){.g2{grid-template-columns:1fr 1fr}}
+.pay{border:2px solid var(--brand);background:var(--soft)}
+.pay .big{font-size:26px;font-weight:800;color:var(--brand-d);line-height:1.3}
+.qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.qr img{width:150px;height:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;min-height:48px}
+.btn:hover{background:var(--brand-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #ff9d6b;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+ol.steps{padding-left:22px;margin:0}ol.steps li{margin:4px 0}
+.screen{display:none}.screen.on{display:block}
+/* quiz */
+.progress{height:8px;background:#efe7e0;border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.progress i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+.pmeta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.part{font-size:14px;font-weight:700;color:var(--brand)}
+.qtitle{font-size:21px;line-height:1.5;margin:6px 0 16px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #ddd5ce;border-radius:12px;padding:13px 16px;margin:0 0 10px;font:inherit;color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--brand);background:#fffaf6}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:12px 16px;margin:6px 0 14px;display:none}
+.fb.on{display:block}.fb.good{background:var(--ok-soft)}.fb.bad{background:#fff4e5}
+label.f{display:block;font-weight:600;margin:0 0 6px}
+input[type=text],textarea,select{width:100%;font:inherit;border:1.5px solid #d6cdc5;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid #ffd2b8;border-color:var(--brand)}
+.hint{font-size:14px;color:var(--muted);margin-top:6px}
+.count{font-size:13px;color:var(--muted);text-align:right}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.score div{background:var(--soft);border-radius:12px;padding:14px}
+.score b{display:block;font-size:30px;color:var(--brand-d)}
+pre.out{white-space:pre-wrap;background:#f6f2ee;border-radius:10px;padding:14px;font:15px/1.6 inherit;max-height:320px;overflow:auto}
+.notice{background:var(--ok-soft);border-radius:12px;padding:12px 16px;font-size:15px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:0 0 30px}
+@media print{header,.hero .qr,.nav,.noprint{display:none!important}.screen{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">AMA <span>Fans</span>｜國際精工</div><div class="muted" style="color:#cfc7d3;font-size:14px">業務應徵</div></div></header>
+
+<!-- 歡迎頁 -->
+<section class="screen on" id="s-home">
+  <div class="hero"><div class="wrap">
+    <span class="tag">國內業務｜互動測驗</span>
+    <h1>歡迎來認識 AMA Fans<br>讓每一個空間，都有適合的風</h1>
+    <p>感謝你對這個職位有興趣。這份測驗約 15 分鐘，一邊作答一邊認識我們的產品與工作方式，完成後把結果交給面試官就可以了。</p>
+    <div class="qr" style="margin-top:16px">
+      <img src="qrcode.svg" alt="本頁 QR Code">
+      <div><p style="margin:0">用手機掃描，也能開啟這份測驗</p><p class="muted" style="color:#d8ccc4;font-size:14px;word-break:break-all">yitsenliu.github.io/ama-sales-join</p></div>
+    </div>
+  </div></div>
+  <main><div class="wrap">
+    <h2>我們是誰</h2>
+    <div class="card">
+      <p><strong>國際精工</strong>是 <strong>AMA Fans</strong> 品牌的製造商，專做大型空間用的 <strong>HVLS 大風扇</strong>（高風量、低轉速），100% 台灣設計與製造。</p>
+      <p>我們的理念是「<strong>百年不壞</strong>」：只有符合最嚴格的標準，才能成為百年後仍然運轉的風扇。</p>
+      <p class="muted" style="margin:0">客戶涵蓋物流倉儲、工廠、賣場、學校與公共場域，例如全聯物流岡山廠、高雄鼎山家樂福、台南大橋國中風雨球場等。</p>
+    </div>
+
+    <h2>這個職位</h2>
+    <div class="card pay">
+      <h3>薪資條件</h3>
+      <div class="big">無底薪 ＋ 成交獎金 10%</div>
+      <p class="muted" style="margin:6px 0 0">收入完全依成交計算；合作方式、獎金計算與發放時間，面談時詳細說明。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>做什麼</h3><p style="margin:0">在你熟悉的區域開發工廠、倉儲、賣場、學校等客戶，安排<strong>免費場勘</strong>，配合總公司的風場規劃、報價與安裝，長期經營客戶關係。</p></div>
+      <div class="card"><h3>怎麼工作</h3><p style="margin:0">在當地完全獨立作業，自己安排時間，不需要進公司；以 LINE、視訊定期回報。</p></div>
+      <div class="card"><h3>我們提供</h3><p style="margin:0">前三個月完整培訓（產品、場勘、AI 工具）、型錄與案例、技術支援、西門子風場模擬。</p></div>
+      <div class="card"><h3>發展</h3><p style="margin:0">前三個月表現理想，可談區域主管與其他合作條件。</p></div>
+    </div>
+
+    <h2>應徵流程</h2>
+    <div class="card"><ol class="steps">
+      <li>完成這份互動測驗（約 15 分鐘）</li>
+      <li>把結果交給面試官</li>
+      <li>面談或視訊面試（約 60 分鐘，視訊請開鏡頭、正面入鏡）</li>
+      <li>3 個工作天內通知結果</li>
+    </ol></div>
+
+    <div class="notice">作答過程只存在你自己的手機或電腦，<strong>由你自己決定交給 AMA</strong>，只用於這次招募。請不要填身分證字號、住址等個人資料。</div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn" id="startBtn">開始測驗 →</button>
+      <span class="muted" id="resumeHint"></span>
+    </div>
+  </div></main>
+</section>
+
+<!-- 測驗頁 -->
+<section class="screen" id="s-quiz"><main><div class="wrap">
+  <div class="pmeta"><span class="part" id="partName"></span><span id="pcount"></span></div>
+  <div class="progress"><i id="pbar"></i></div>
+  <div class="card" id="qcard" style="margin-top:14px"></div>
+  <div class="nav">
+    <button class="btn ghost" id="prevBtn">← 上一題</button>
+    <button class="btn" id="nextBtn">下一題 →</button>
+  </div>
+</div></main></section>
+
+<!-- 結果頁 -->
+<section class="screen" id="s-done"><main><div class="wrap">
+  <h2 style="margin-top:6px">🎉 完成了，謝謝你！</h2>
+  <div class="card">
+    <div class="score">
+      <div><span class="muted">認識 AMA</span><b id="sc1"></b></div>
+      <div><span class="muted">業務情境</span><b id="sc2"></b></div>
+    </div>
+    <p class="muted" style="margin:12px 0 0">分數只是參考，真正重要的是你的經驗與想法，面試時我們會再聊。</p>
+  </div>
+  <div class="card">
+    <h3>最後一步：交給我們</h3>
+    <div id="sendBox"><p>確認下方內容沒問題，按「送出」就會直接交給面試官。</p>
+    <div class="row"><button class="btn" id="sendBtn">送出給 AMA</button></div>
+    <p id="sendMsg" role="status" style="margin:10px 0 0;font-weight:600"></p></div>
+    <p class="muted" id="copyLead" style="margin:14px 0 6px;font-size:15px"></p>
+    <div class="row">
+      <button class="btn ghost" id="copyBtn">複製結果</button>
+      <button class="btn ghost" id="shareBtn">分享</button>
+      <button class="btn ghost" id="dlBtn">下載文字檔</button>
+    </div>
+    <p class="muted" id="msg" role="status" style="margin-top:8px"></p>
+    <pre class="out" id="out"></pre>
+  </div>
+  <div class="row noprint">
+    <button class="btn ghost" id="editBtn">回去修改文字題</button>
+    <button class="btn ghost" id="resetBtn">清除並重新作答</button>
+  </div>
+</div></main></section>
+
+<footer>AMA Fans 國際精工｜無底薪版（10%）</footer>
+
+<script>
+(function(){
+"use strict";
+var KEY="ama-join-comm-v1";
+var S; try{S=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){S=null;}
+if(!S||typeof S!=="object") S={i:0,ans:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* 題目：type info=基本資料, mc=選擇題(含解說), text=文字題 */
+var Q=[
+ {part:"開始",type:"info"},
+ {part:"第一部分：認識 AMA",type:"mc",g:1,t:"HVLS 大風扇的「HVLS」是什麼意思？",o:["高轉速、低噪音","高風量、低轉速","高電壓、低耗電","一種新型冷氣"],a:1,e:"HVLS 是 High Volume, Low Speed：用大尺寸葉片慢慢轉，推動大量空氣，讓整個大空間的空氣循環起來。"},
+ {part:"第一部分：認識 AMA",type:"mc",g:1,t:"AMA 大風扇和冷氣的關係，下列哪個說法最正確？",o:["可以完全取代冷氣","可以和冷氣搭配，讓冷氣分布更均勻","只能用在沒有冷氣的地方","會讓冷氣效果變差"],a:1,e:"風扇不會直接降低空氣溫度，而是改善體感與空氣循環；和冷氣搭配，冷氣能更均勻，也有機會調高設定溫度。"},
+ {part:"第一部分：認識 AMA",type:"mc",g:1,t:"客戶的廠房是租的，不能在屋頂打孔吊掛，可以先評估哪一種產品？",o:["直升機大吊扇","移動坦克扇","吊掛型排熱扇","沒有適合的產品"],a:1,e:"移動坦克扇有輪子、插電即用，不用吊掛，適合租用廠房或作業區常變動的場域。"},
+ {part:"第一部分：認識 AMA",type:"mc",g:1,t:"AMA 接觸新客戶時，提供的第一步服務是什麼？",o:["直接寄報價單","全台免費場勘與風場規劃","先收訂金","寄樣品試用"],a:1,e:"我們先到現場免費場勘，了解空間、熱源與使用狀況，再用西門子風場模擬軟體規劃，最後才報價。"},
+ {part:"第一部分：認識 AMA",type:"mc",g:1,t:"AMA 吊扇使用哪一種馬達技術？",o:["皮帶傳動","齒輪箱減速","PMSM 永磁直驅，不需要齒輪箱","汽油引擎"],a:2,e:"PMSM 永磁直驅馬達不用齒輪箱，不漏油、維護少、運轉安靜。"},
+ {part:"第一部分：認識 AMA",type:"mc",g:1,t:"客戶問：「裝了保證降 6 度嗎？」怎麼回比較好？",o:["保證一定降 6 度","效果會依空間條件不同，我們先場勘量測再評估","至少降 10 度","不知道，問公司"],a:1,e:"每個空間條件不同，不對個別客戶保證數字；先場勘、量測，用依據說話，客戶才會信任。"},
+ {part:"第二部分：業務情境",type:"mc",g:2,t:"第一次拜訪工廠老闆，你覺得最重要的目標是？",o:["當場成交","了解他的問題，並約到場勘","把所有產品都介紹一遍","先談價格"],a:1,e:"大型設備很少第一次就成交。先聽懂客戶的問題、約到場勘，後面的規劃與報價才有依據。"},
+ {part:"第二部分：業務情境",type:"mc",g:2,t:"客戶說：「我裝工業扇就好，便宜很多。」你會怎麼做？",o:["馬上降價","告訴他工業扇很爛","先問空間大小、作業人數和現在的困擾，再說明使用成本與效果，邀他場勘","放棄這個客戶"],a:2,e:"先問清楚需求，再從用電、維護、使用年限與實際效果來比較，最後邀約場勘讓數據說話。"},
+ {part:"第二部分：業務情境",type:"mc",g:2,t:"客戶說：「你給我打八折，我今天就簽。」你會？",o:["直接答應","直接拒絕","確認數量與條件，回報公司後再回覆客戶","自己吸收差價"],a:2,e:"價格與條件由公司確認，業務不越權承諾；把客戶需求整理清楚回報，能更快談成。"},
+ {part:"第二部分：業務情境",type:"mc",g:2,t:"報價送出後，客戶說「再考慮看看」，你會？",o:["每天打電話催","不再聯絡","約好下次聯絡時間，補充相近案例或邀請參觀","主動降價"],a:2,e:"有節奏、有理由地跟進：約定時間、補充案例或安排參觀，比一直催更有效。"},
+ {part:"第二部分：業務情境",type:"mc",g:2,t:"週五要交週報，但這週拜訪的客戶很少，你會？",o:["這週先不交","數字寫多一點","照實回報，並說明原因與下週計畫","等主管來問再說"],a:2,e:"獨立作業最重要的是誠實與準時回報；照實說明並提出調整，主管才能及時協助你。"},
+ {part:"第三部分：關於你",type:"text",k:"t1",t:"請分享一個你從零開始開發、最後成交的客戶。",h:"你怎麼找到他？第一次怎麼聯絡？花了多久成交？你負責哪些部分？（沒有業務經驗，可以分享你說服別人、完成一件事的經驗）"},
+ {part:"第三部分：關於你",type:"text",k:"t2",t:"沒有人盯的時候，你的一週工作會怎麼安排？用什麼方式記錄客戶與進度？",h:"可以舉最近一週為例，例如每天拜訪幾家、用 Excel、筆記本或手機 App 記錄。"},
+ {part:"第三部分：關於你",type:"text",k:"t3",t:"如果在你熟悉的區域推廣 AMA 大風扇，你會先找哪些對象？名單從哪裡來？",h:"例如：工業區工廠、物流倉、畜牧場、賣場、學校、市場；管道如商會、公會、合作的水電或鐵皮師傅。"},
+ {part:"第三部分：關於你",type:"text",k:"t4",t:"這個職位沒有底薪。前三個月你打算怎麼安排時間？目前有沒有其他工作、每週可以投入多少時間？",h:"請實際評估，誠實的回答比好聽的答案更重要。"},
+ {part:"第三部分：關於你",type:"text",k:"t5",t:"你有什麼想問我們的？",h:"關於產品、客戶、培訓、支援或工作方式都可以。（選填）",opt:true}
+];
+var N=Q.length;
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function show(id){["s-home","s-quiz","s-done"].forEach(function(x){$(x).classList.toggle("on",x===id);});window.scrollTo(0,0);}
+
+if(S.i>0&&!S.done) $("resumeHint").textContent="（上次作答到第 "+S.i+" 題，會接著繼續）";
+if(S.done) $("resumeHint").textContent="（你已完成過，可以直接看結果）";
+$("startBtn").addEventListener("click",function(){ if(S.done){renderDone();show("s-done");} else {show("s-quiz");render();} });
+
+function answered(q,i){
+  var a=S.ans[i];
+  if(q.type==="info") return a&&a.name&&a.name.trim()&&a.area&&a.area.trim()&&a.exp&&a.consent;
+  if(q.type==="mc") return a!==undefined;
+  if(q.type==="text") return q.opt||(a&&a.trim().length>=10);
+  return true;
+}
+function render(){
+  var i=S.i,q=Q[i],a=S.ans[i],h="";
+  $("partName").textContent=q.part; $("pcount").textContent=(i+1)+" / "+N;
+  $("pbar").style.width=Math.round(i/(N-1)*100)+"%";
+  if(q.type==="info"){
+    a=a||{};
+    h='<div class="qtitle">先簡單介紹一下你</div>'+
+      '<label class="f" for="fName">姓名</label><input type="text" id="fName" autocomplete="name" value="'+esc(a.name)+'">'+
+      '<label class="f" for="fArea" style="margin-top:12px">希望負責的區域</label><input type="text" id="fArea" placeholder="例如：嘉義縣市、台南" value="'+esc(a.area)+'">'+
+      '<label class="f" for="fExp" style="margin-top:12px">業務相關經驗</label><select id="fExp">'+
+      ["","沒有業務經驗","1 年以下","1–3 年","3–5 年","5 年以上"].map(function(o){return '<option'+(a.exp===o?' selected':'')+' value="'+o+'">'+(o||"請選擇")+'</option>';}).join("")+'</select>'+
+      '<label class="f" for="fInd" style="margin-top:12px">賣過哪些產品或服務？（選填）</label><input type="text" id="fInd" placeholder="例如：工業設備、建材、保險" value="'+esc(a.ind)+'">'+
+      '<p class="hint">請不要填身分證字號、住址等個人資料。</p>'+
+      '<div style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" id="fWeb" tabindex="-1" autocomplete="off"></div>'+
+      '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer"><input type="checkbox" id="fConsent" style="width:22px;height:22px;margin-top:3px;accent-color:#c24100" '+(a.consent?'checked':'')+'><span>我同意國際精工（AMA Fans）將我填寫的資料，<strong>只用於這次業務招募</strong>的評估與聯絡；招募結束後不再另作他用，我可以隨時要求刪除。</span></label>';
+  }else if(q.type==="mc"){
+    var done=a!==undefined;
+    h='<div class="qtitle">'+esc(q.t)+'</div>'+q.o.map(function(o,k){
+      var cls=done?(k===q.a?" right":(k===a?" wrong":"")):"";
+      return '<button class="opt'+cls+'" data-k="'+k+'"'+(done?" disabled":"")+'>'+String.fromCharCode(65+k)+'. '+esc(o)+'</button>';
+    }).join("")+
+    '<div class="fb'+(done?" on "+(a===q.a?"good":"bad"):"")+'" id="fb">'+(done?(a===q.a?"<strong>答對了！</strong> ":"<strong>參考做法：</strong>")+esc(q.e):"")+'</div>'+
+    (done?"":'<p class="hint">選了就不能更改，選完會看到說明。</p>');
+  }else{
+    a=a||"";
+    h='<div class="qtitle">'+esc(q.t)+'</div><p class="muted">'+esc(q.h)+'</p>'+
+      '<label class="f" for="fText">你的回答'+(q.opt?"（選填）":"")+'</label><textarea id="fText">'+esc(a)+'</textarea>'+
+      '<div class="count" id="cnt">'+a.length+' 字'+(q.opt?"":"（至少 10 字）")+'</div>';
+  }
+  $("qcard").innerHTML=h;
+  $("prevBtn").style.visibility=i===0?"hidden":"visible";
+  $("nextBtn").textContent=i===N-1?"完成，看結果 →":"下一題 →";
+  upd();
+  var first=$("qcard").querySelector("input,textarea,.opt:not(:disabled)"); if(first&&q.type!=="mc") first.focus();
+}
+function upd(){ $("nextBtn").disabled=!answered(Q[S.i],S.i); }
+$("qcard").addEventListener("click",function(e){
+  var b=e.target.closest(".opt"); if(!b||b.disabled) return;
+  S.ans[S.i]=Number(b.dataset.k); save(); render();
+  $("fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("qcard").addEventListener("input",function(e){
+  var q=Q[S.i];
+  if(q.type==="info"){S.ans[S.i]={name:$("fName").value,area:$("fArea").value,exp:$("fExp").value,ind:$("fInd").value,consent:$("fConsent").checked,web:$("fWeb").value};}
+  if(q.type==="text"){S.ans[S.i]=$("fText").value;$("cnt").textContent=$("fText").value.length+" 字"+(q.opt?"":"（至少 10 字）");}
+  save(); upd();
+});
+$("qcard").addEventListener("change",function(){ $("qcard").dispatchEvent(new Event("input")); });
+$("prevBtn").addEventListener("click",function(){ if(S.i>0){S.i--;save();render();} });
+$("nextBtn").addEventListener("click",function(){
+  if(!answered(Q[S.i],S.i)) return;
+  if(S.i<N-1){S.i++;save();render();} else {S.done=true;save();renderDone();show("s-done");}
+});
+
+function scores(){
+  var s={1:[0,0],2:[0,0]};
+  Q.forEach(function(q,i){ if(q.type==="mc"){s[q.g][1]++; if(S.ans[i]===q.a) s[q.g][0]++;} });
+  return s;
+}
+function resultText(){
+  var info=S.ans[0]||{},s=scores(),L=[];
+  L.push("【AMA Fans 業務應徵測驗｜無底薪版（10%）】");
+  L.push("姓名："+(info.name||"")+"｜區域："+(info.area||"")+"｜經驗："+(info.exp||"")+(info.ind?"｜產品："+info.ind:""));
+  L.push("認識 AMA："+s[1][0]+"/"+s[1][1]+"　業務情境："+s[2][0]+"/"+s[2][1]);
+  L.push("");
+  Q.forEach(function(q,i){
+    if(q.type==="mc") L.push((i)+". "+q.t+" → "+String.fromCharCode(65+S.ans[i])+". "+q.o[S.ans[i]]+(S.ans[i]===q.a?"（✓）":""));
+  });
+  L.push("");
+  Q.forEach(function(q,i){ if(q.type==="text") L.push("【"+q.t+"】\n"+((S.ans[i]||"").trim()||"（未填）")+"\n"); });
+  return L.join("\n");
+}
+function renderDone(){
+  var s=scores(); $("sc1").textContent=s[1][0]+" / "+s[1][1]; $("sc2").textContent=s[2][0]+" / "+s[2][1];
+  $("out").textContent=resultText();
+  $("shareBtn").style.display=navigator.share?"":"none";
+  var live=SUBMIT_URL.indexOf("https://script.google.com/")===0;
+  $("sendBox").style.display=live?"":"none"; $("copyLead").textContent=live?"如果送出失敗，也可以複製結果，貼到 LINE 傳給面試聯絡人：":"請按「複製結果」，貼到 LINE 傳給面試聯絡人：";
+  if(S.sentId) setSent(); else { $("sendBtn").disabled=false; $("sendBtn").textContent="送出給 AMA"; $("sendMsg").textContent=""; }
+}
+var SUBMIT_URL="PENDING";
+function setSent(){ if(S.sentId){ $("sendBtn").disabled=true; $("sendBtn").textContent="已送出 ✓"; $("sendMsg").style.color="#1d6b40"; $("sendMsg").textContent="已收到你的作答，謝謝！我們會在 3 個工作天內與你聯絡。"; } }
+$("sendBtn").addEventListener("click",function(){
+  var info=S.ans[0]||{},s=scores(),b=$("sendBtn"),m=$("sendMsg");
+  var mc=Q.map(function(q,i){return q.type==="mc"?(i+". "+q.t+" → "+String.fromCharCode(65+S.ans[i])+". "+q.o[S.ans[i]]+(S.ans[i]===q.a?"（✓）":"")):null;}).filter(Boolean).join("\n");
+  var texts={}; Q.forEach(function(q,i){ if(q.type==="text") texts[q.k]=(S.ans[i]||"").trim(); });
+  var payload={action:"submit",version:"無底薪版（10%）",name:info.name,area:info.area,exp:info.exp,ind:info.ind||"",consent:!!info.consent,website:info.web||"",score1:s[1][0]+"/"+s[1][1],score2:s[2][0]+"/"+s[2][1],mc:mc,texts:texts};
+  b.disabled=true; b.textContent="送出中…"; m.style.color=""; m.textContent="";
+  var done=false, timer=setTimeout(function(){ if(!done){done=true; fail("連線逾時");} },20000);
+  function fail(why){ b.disabled=false; b.textContent="再試一次"; m.style.color="#a3292d"; m.textContent="送出失敗（"+why+"）。請再試一次，或用下方「複製結果」貼到 LINE。"; }
+  fetch(SUBMIT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+   .then(function(r){return r.json();})
+   .then(function(j){ if(done) return; done=true; clearTimeout(timer); if(j&&j.ok){ S.sentId=j.id||"ok"; save(); setSent(); } else fail((j&&j.error)||"伺服器沒有回應"); })
+   .catch(function(){ if(done) return; done=true; clearTimeout(timer); fail("網路問題"); });
+});
+function msg(t){$("msg").textContent=t;setTimeout(function(){$("msg").textContent="";},4000);}
+$("copyBtn").addEventListener("click",function(){
+  var t=resultText();
+  function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");msg("已複製，請貼到 LINE 傳給面試聯絡人。");}catch(e){msg("無法自動複製，請長按下方文字手動複製。");}document.body.removeChild(ta);}
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(function(){msg("已複製，請貼到 LINE 傳給面試聯絡人。");},fb); else fb();
+});
+$("shareBtn").addEventListener("click",function(){ if(navigator.share) navigator.share({title:"AMA 業務應徵測驗結果",text:resultText()}).catch(function(){}); });
+$("dlBtn").addEventListener("click",function(){
+  var info=S.ans[0]||{}; var b=new Blob([resultText()],{type:"text/plain;charset=utf-8"});
+  var u=URL.createObjectURL(b),l=document.createElement("a"); l.href=u; l.download="AMA業務應徵_"+(info.name||"作答")+".txt"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){URL.revokeObjectURL(u);},1000);
+});
+$("editBtn").addEventListener("click",function(){ if(S.sentId&&!confirm("你已經送出過了。修改後需要再送出一次，面試官會收到兩份。要繼續嗎？")) return; S.sentId=null; S.done=false; S.i=N-5; save(); show("s-quiz"); render(); });
+$("resetBtn").addEventListener("click",function(){ if(confirm("確定清除所有作答並重新開始？")){ S={i:0,ans:{}}; save(); show("s-home"); $("resumeHint").textContent=""; } });
+})();
+</script>
+</body>
+</html>
