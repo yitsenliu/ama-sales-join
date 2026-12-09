@@ -284,7 +284,7 @@ function renderDone(){
   $("sendBox").style.display=live?"":"none"; $("copyLead").textContent=live?"如果送出失敗，也可以複製結果，貼到 LINE 傳給面試聯絡人：":"請按「複製結果」，貼到 LINE 傳給面試聯絡人：";
   if(S.sentId) setSent(); else { $("sendBtn").disabled=false; $("sendBtn").textContent="送出給 AMA"; $("sendMsg").textContent=""; }
 }
-var SUBMIT_URL="PENDING";
+var SUBMIT_URL="https://script.google.com/macros/s/AKfycbyl5xlBMzyapBdpJtJl3ywvwOcBWvdVp1Nrv1QQRp3DHx4Cy1tc4k5c4-5XVvB9jbW4mg/exec";
 function setSent(){ if(S.sentId){ $("sendBtn").disabled=true; $("sendBtn").textContent="已送出 ✓"; $("sendMsg").style.color="#1d6b40"; $("sendMsg").textContent="已收到你的作答，謝謝！我們會在 3 個工作天內與你聯絡。"; } }
 $("sendBtn").addEventListener("click",function(){
   var info=S.ans[0]||{},s=scores(),b=$("sendBtn"),m=$("sendMsg");
